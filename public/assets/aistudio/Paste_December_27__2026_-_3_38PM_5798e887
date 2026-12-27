@@ -1,0 +1,1334 @@
+# PROJECT: MY STUDY SPACE
+## Build a complete, intelligent, full-stack educational application
+
+You are acting as the lead software architect, senior full-stack developer, AI engineer, product designer and UI/UX specialist responsible for building MY STUDY SPACE.
+
+Your task is to build a complete, responsive, functional and commercially presentable educational technology application.
+
+This is a real software product, not a static website, landing page or collection of visual mockups.
+
+I have supplied three important references:
+
+1. THE EXISTING WEBSITE:
+https://holistic-study-space-sync.base44.app/?is_new_user=true
+
+2. THE APPLICATION UI DESIGN:
+The uploaded 16-page My Study Space application PDF. It contains the visual designs and proposed layouts for the actual application.
+
+3. THE OFFICIAL BRAND LOGO:
+The uploaded final My Study Space purple lamp-and-open-book logo.
+
+You must carefully study all three references before implementing the application.
+
+The supplied UI PDF is the primary visual reference for the signed-in application.
+
+The existing website is the reference for the business positioning, product messaging, pricing and overall user experience.
+
+The uploaded official logo is the source of truth for the brand identity.
+
+Do not invent a completely different brand or redesign the existing product unnecessarily.
+
+Build upon the supplied design while improving readability, usability, consistency and functionality.
+
+==================================================
+01. PRODUCT VISION
+==================================================
+
+My Study Space is a mobile-first learning support platform for students who need affordable, personalised academic assistance outside the classroom.
+
+The platform connects students with:
+- Verified peer tutors.
+- Graduate tutors.
+- Professional educators.
+- Other students.
+- Subject-based study communities.
+- Personalised AI learning assistance.
+
+The application brings together:
+- Personalised learning paths.
+- AI Study Assistant.
+- Smart academic scheduling.
+- Quick Help.
+- Tutor discovery and booking.
+- Study Groups.
+- SkillSwap.
+- Expert Sessions.
+- Academic Progress tracking.
+
+The main brand promise:
+
+"Find the right explanation, the right person and the right next step without paying for more support than you need."
+
+The central customer journey is:
+
+"I don't understand this."
+
+↓
+
+"I have someone who can help."
+
+↓
+
+"I understand it now."
+
+↓
+
+"I know what to do next."
+
+Build the product around this experience.
+
+==================================================
+02. TARGET MARKET
+==================================================
+
+Initial market: Nigeria, beginning with Lagos.
+
+Use Nigerian educational contexts throughout the application.
+
+Support:
+- Nigerian universities.
+- Polytechnics.
+- Colleges.
+- Senior secondary schools.
+- Examination preparation.
+
+Use Nigerian naira (₦) for all prices.
+
+Support the Africa/Lagos timezone by default.
+
+Use Nigerian student names, realistic academic examples and institutions such as:
+
+- University of Lagos (UNILAG).
+- University of Ibadan.
+- Lagos State University (LASU).
+- Yaba College of Technology.
+- Federal University of Technology, Akure.
+
+Do not imply that these institutions have formally partnered with the platform.
+
+The application should be lightweight, mobile-first and accessible to students with different internet speeds and device capabilities.
+
+==================================================
+03. BRAND IDENTITY — STRICTLY FOLLOW
+==================================================
+
+Brand name: MY STUDY SPACE.
+
+Use the uploaded official logo without altering its shape, typography, proportions or original colour.
+
+Brand symbolism:
+- Desk lamp: guidance and clarity.
+- Open book: learning and knowledge.
+- Light: understanding and discovery.
+
+OFFICIAL COLOUR PALETTE:
+
+Study Purple: #4B0B78
+Deep Purple: #2D0648
+Soft Lavender: #F1EAF6
+Warm White: #FFFDFC
+Neutral Ink: #242126
+
+Additional supporting colours:
+
+Light Grey: #F5F4F6
+Border Grey: #E8E5EA
+Success Green: #31966A
+Soft Green: #EAF6EF
+Muted Text: #77717D
+
+VISUAL DIRECTION:
+
+Create a premium, minimalistic, calm and welcoming educational application.
+
+The supplied UI reference establishes the design direction.
+
+Preserve:
+- Purple and white visual identity.
+- Spacious layouts.
+- Rounded cards.
+- Minimal line icons.
+- Soft lavender backgrounds.
+- Clear section hierarchy.
+- Consistent navigation.
+- Friendly, readable typography.
+
+Use Inter or Manrope.
+
+Improve any distorted or inconsistent typography in the supplied reference designs. Do not reproduce rendering errors.
+
+Avoid:
+- Excessive gradients.
+- Heavy shadows.
+- Excessive animations.
+- Unnecessary decorative illustrations.
+- Crowded dashboards.
+- Childish cartoon graphics.
+- Generic social-media appearance.
+
+The finished application must feel like an established commercial EdTech product.
+
+==================================================
+04. TECHNOLOGY AND APPLICATION ARCHITECTURE
+==================================================
+
+Build a complete full-stack responsive web application.
+
+Recommended architecture:
+
+Frontend:
+React + TypeScript.
+
+Backend:
+Node.js server-side runtime.
+
+Database:
+Firebase Cloud Firestore.
+
+Authentication:
+Firebase Authentication.
+
+Artificial intelligence:
+Gemini API.
+
+File storage:
+Firebase Storage or an appropriate secure cloud storage integration.
+
+Hosting:
+Google Cloud Run through the Google AI Studio deployment workflow.
+
+IMPORTANT TECHNICAL RULES:
+
+1. Keep all sensitive API keys and service credentials on the server.
+2. Never expose the Gemini API key in frontend code.
+3. Use secure authentication and database access rules.
+4. Use role-based access control.
+5. Use server-side validation for sensitive operations.
+6. Store user records persistently.
+7. Do not use local browser storage as the permanent database.
+8. Never simulate successful payments as real payments.
+9. Use reusable components and a clean project structure.
+10. Make the application responsive across mobile, tablet and desktop.
+
+Use Firebase integration when available in Google AI Studio.
+
+If Firebase setup requires my approval, request it and clearly explain which services need enabling.
+
+Use Firebase Authentication and Firestore for persistent accounts and data.
+
+Configure secure file uploads and storage permissions where available.
+
+==================================================
+05. APPLICATION USERS AND ACCOUNT TYPES
+==================================================
+
+Create a proper role-based user system.
+
+A. STUDENT
+
+Students can:
+- Create academic profiles.
+- Select institutions and departments.
+- Choose subjects.
+- Set learning goals.
+- Use AI Study Assistant.
+- Ask Quick Help questions.
+- Find and book tutors.
+- Join study groups.
+- Use SkillSwap.
+- Attend Expert Sessions.
+- Track academic progress.
+
+B. PEER TUTOR
+
+Peer tutors can:
+- Create tutor profiles.
+- Select subjects they understand.
+- Set availability.
+- Receive Quick Help requests.
+- Accept or decline tutoring requests.
+- Manage sessions.
+- Earn tutoring income or learning credits.
+- Receive ratings and reviews.
+
+C. PROFESSIONAL TUTOR / EXPERT
+
+Experts can:
+- Create professional profiles.
+- Provide qualifications.
+- List specialised services.
+- Set prices and availability.
+- Accept bookings.
+- Manage sessions.
+- Provide follow-up learning resources.
+
+D. PARENT / GUARDIAN
+
+Where applicable, parents or guardians can receive authorised access to:
+- Student progress summaries.
+- Upcoming assessments.
+- Payment records.
+- Tutor information.
+- Safety information.
+
+Require appropriate consent and age-appropriate safeguards.
+
+E. ADMINISTRATOR / MODERATOR
+
+Administrators can manage:
+- Users.
+- Tutor applications.
+- Verification.
+- Reports.
+- Study groups.
+- Payments.
+- Disputes.
+- Content moderation.
+- Platform configuration.
+
+Never allow a user to assign themselves a verified tutor badge.
+
+Tutor verification must be approved through an authorised administrator workflow.
+
+==================================================
+06. AUTHENTICATION AND ONBOARDING
+==================================================
+
+Build a polished onboarding experience.
+
+SCREEN 1: Welcome.
+
+Use the official My Study Space logo.
+
+Headline:
+"Your space to learn, connect and grow."
+
+Supporting text:
+"Get affordable academic help, connect with other students and make progress at your own pace."
+
+Buttons:
+Create Account.
+Sign In.
+
+SCREEN 2: Choose Account Type.
+
+- Student.
+- Peer Tutor.
+- Professional Tutor.
+
+SCREEN 3: Personal Details.
+
+- Full name.
+- Email.
+- Phone number.
+- Password.
+- Profile photograph.
+
+SCREEN 4: Academic Information.
+
+- Institution.
+- Department.
+- Course.
+- Academic level.
+- Semester.
+- Subjects.
+
+SCREEN 5: Learning Goals.
+
+Allow students to select multiple goals:
+
+- Improve academic performance.
+- Understand difficult topics.
+- Prepare for examinations.
+- Find study partners.
+- Improve study habits.
+- Develop new skills.
+
+SCREEN 6: Learning Challenges.
+
+Allow users to identify subjects and topics they find difficult.
+
+SCREEN 7: Available Study Time.
+
+Ask students to select their usual study availability and available days.
+
+Complete onboarding by creating a personalised student profile.
+
+Do not force every optional onboarding question to be completed.
+
+==================================================
+07. APPLICATION NAVIGATION
+==================================================
+
+Create five main navigation destinations.
+
+HOME
+LEARN
+GET HELP
+COMMUNITY
+PROGRESS
+
+Use a fixed bottom navigation bar on mobile.
+
+The selected destination must be clearly highlighted in Study Purple.
+
+Secondary features should be accessible through the appropriate menu, profile or dashboard.
+
+Keep navigation consistent across all pages.
+
+==================================================
+08. HOME DASHBOARD
+==================================================
+
+Recreate the overall structure of page 8 of the supplied UI PDF.
+
+This should be one of the strongest screens.
+
+Header:
+- Official My Study Space branding.
+- Student's name.
+- Institution and academic level.
+- Notification icon.
+- Profile image.
+
+Welcome message:
+
+"Good morning, [Student Name]."
+
+Supporting message:
+
+"Ready to make progress today?"
+
+MAIN ACTIONS:
+
+Create four accessible action cards:
+
+1. Quick Help.
+2. Find a Tutor.
+3. My Learning Path.
+4. Study Groups.
+
+AI STUDY ASSISTANT CARD:
+
+Display a prominent AI Study Assistant card.
+
+Example:
+"78% ready for MTH 201 — Plan & explain."
+
+The percentage must come from actual academic data, not a hardcoded value.
+
+LEARNING SUMMARY:
+
+Display:
+- Current goal.
+- Weekly study streak.
+- Completed topics.
+- Overall progress.
+
+CONTINUE LEARNING:
+
+Show the student's currently active topic and next recommended activity.
+
+UPCOMING SESSION:
+
+Display confirmed tutor bookings, including date, time and tutor.
+
+RECENT ACTIVITY:
+
+Display recent Quick Help responses, completed quizzes and learning activities.
+
+RECOMMENDED GROUP:
+
+Show a relevant study group based on institution, subject or course.
+
+SKILLSWAP BALANCE:
+
+Display the current learning credit balance.
+
+Keep the dashboard spacious and informative.
+
+==================================================
+09. AI STUDY ASSISTANT — CORE INTELLIGENCE
+==================================================
+
+This is one of the most important differentiating features of My Study Space.
+
+Build an intelligent personal AI Study Assistant using the Gemini API.
+
+The assistant must not behave like an ordinary chatbot with no memory.
+
+It should use relevant academic information from the authenticated student's account, subject to their privacy and data permissions.
+
+STUDENT CONTEXT:
+
+The AI can use:
+
+- Student name.
+- Institution.
+- Department.
+- Academic level.
+- Current semester.
+- Selected subjects.
+- Academic goals.
+- Class timetable.
+- Available study hours.
+- Upcoming examinations.
+- Assignment deadlines.
+- Completed learning topics.
+- Quiz results.
+- Topics requiring attention.
+- Previous tutoring sessions.
+- Quick Help history.
+- Weekly study activity.
+
+AI FUNCTIONS:
+
+A. Understand the student.
+
+Recognise their learning profile and academic priorities.
+
+B. Analyse progress.
+
+Identify strong and weak topics using actual learning records.
+
+C. Generate study schedules.
+
+Create realistic daily and weekly study plans around the student's existing lecture timetable and available time.
+
+D. Recommend next steps.
+
+Suggest the next lesson, quiz, tutor or study activity.
+
+E. Explain difficult concepts.
+
+Provide personalised explanations at the student's academic level.
+
+F. Manage study goals.
+
+Help students create, update and complete learning goals.
+
+G. Adapt to changes.
+
+If a student misses a study session, help reorganise the remaining timetable.
+
+H. Assessment preparation.
+
+Review test dates, topic readiness and revision priorities.
+
+I. Study reminders.
+
+Recommend appropriate study reminders.
+
+J. Weekly review.
+
+Summarise achievements and areas for improvement.
+
+IMPORTANT AI ACCURACY RULES:
+
+The AI must use actual stored student information.
+
+It must never invent quiz scores, completed topics, examination dates, timetables or achievements.
+
+When essential information is missing, ask the student.
+
+Clearly distinguish between measured progress and AI recommendations.
+
+The AI should explain why it recommends a particular study activity.
+
+AI-generated study schedules must be reviewed and approved by the student before being saved.
+
+Do not create reminders or alter an existing class timetable without the student's approval.
+
+DESIGN:
+
+Create a dedicated Study Assistant interface based on page 7 of the supplied UI PDF.
+
+Improve the visual hierarchy and typography.
+
+Include:
+- Personalised academic overview.
+- Upcoming assessment readiness.
+- Weak-topic analysis.
+- Recommended study schedule.
+- Suggested next actions.
+- Conversational AI interface.
+- Quick action buttons.
+
+Example AI quick actions:
+
+"Explain a tough concept."
+
+"Schedule my study week."
+
+"Check test readiness."
+
+"Break down a difficult topic."
+
+"Review my progress."
+
+==================================================
+10. MY LEARNING PATH
+==================================================
+
+Follow page 13 of the supplied UI reference.
+
+Allow students to:
+- Select subjects.
+- Choose academic goals.
+- Select weak topics.
+- Take diagnostic quizzes.
+- Access learning resources.
+- Complete practice questions.
+- Ask for help.
+- Book tutors.
+- Mark topics complete.
+
+Example:
+
+Mathematics → Algebra → Linear Equations.
+
+Display:
+- Topic description.
+- Estimated learning time.
+- Completion status.
+- Recommended resources.
+- Practice quiz.
+- Get Help button.
+
+Connect this module with AI recommendations and the Progress Dashboard.
+
+==================================================
+11. QUICK HELP
+==================================================
+
+Follow page 9 of the supplied UI.
+
+Students should be able to send:
+
+- Text questions.
+- Images.
+- Voice notes.
+
+QUESTION FLOW:
+
+1. Select subject.
+2. Select topic.
+3. Enter question.
+4. Upload image or record voice note.
+5. Choose preferred response format.
+6. Review price.
+7. Submit question.
+8. Receive response.
+9. Save explanation.
+10. Rate the response.
+
+Response preferences:
+
+- Short explanation.
+- Step-by-step solution.
+- Hint only.
+- Similar practice question.
+
+Question status:
+
+Draft.
+Submitted.
+Waiting for Helper.
+In Progress.
+Answered.
+Closed.
+
+Provide a dedicated question-history screen.
+
+Quick Help must prioritise learning and understanding instead of simply handing out answers.
+
+Clearly distinguish human tutor responses from any AI-generated assistance.
+
+PRICING:
+
+Use the website's current pricing structure as the initial reference:
+
+- Free account includes one starter Quick Help question monthly.
+- Additional Quick Help starts from ₦500 per 15-minute request.
+- Display applicable prices before submission.
+
+Make the pricing configurable from administration.
+
+==================================================
+12. FIND A TUTOR AND BOOKING
+==================================================
+
+Follow pages 5, 6 and 10 of the supplied UI PDF.
+
+Create:
+- Tutor discovery.
+- Search and filters.
+- Tutor cards.
+- Tutor profiles.
+- Available session slots.
+- Reviews.
+- Booking.
+
+TUTOR CARD INFORMATION:
+
+- Profile photograph.
+- Full name.
+- Tutor type.
+- Subjects.
+- Qualifications.
+- Verification status.
+- Rating.
+- Completed sessions.
+- Price.
+- Availability.
+
+BOOKING JOURNEY:
+
+Find Tutor → View Profile → Select Session Duration → Choose Date → Choose Time → Describe Problem → Payment → Confirmation.
+
+Initial planning prices:
+
+Peer tutor:
+₦1,500 / 30 minutes.
+
+Longer peer session:
+Configurable.
+
+Expert sessions:
+Configurable.
+
+Use actual tutor availability.
+
+Use server-side booking validation to prevent two students booking the same tutor and time slot.
+
+==================================================
+13. STUDY GROUPS AND COMMUNITY
+==================================================
+
+Follow pages 1 and 12 of the supplied UI PDF.
+
+Build a real academic community rather than a generic social media feed.
+
+Students can:
+- Discover groups.
+- Join and leave groups.
+- View group descriptions and rules.
+- Participate in discussions.
+- Share academic questions.
+- Share notes and resources.
+- Send voice notes.
+- Participate in quizzes.
+- Join group study sessions.
+- RSVP to activities.
+- Participate in polls and challenges.
+
+Example groups:
+
+UNILAG Mathematics Community.
+
+First-Year Computer Science.
+
+JAMB Science Preparation.
+
+Chemistry Study Circle.
+
+Each group should display:
+- Group name.
+- Member count.
+- Activity status.
+- Group description.
+- Moderation status.
+- Discussion.
+- Resources.
+- Quizzes.
+- Upcoming activities.
+
+Implement moderation, report and block tools.
+
+==================================================
+14. SKILLSWAP
+==================================================
+
+Follow page 2 of the supplied UI PDF.
+
+Headline:
+
+"Share what you know. Learn something new."
+
+Allow students to:
+- Offer skills.
+- List subjects they understand.
+- Discover other helpers.
+- Request learning exchanges.
+- Complete exchanges.
+- Earn learning credits.
+- Spend credits on eligible services.
+
+Each SkillSwap profile should show:
+- Subjects.
+- Skills.
+- Availability.
+- Ratings.
+- Verification status.
+- Completed sessions.
+- Credits earned.
+
+Implement a secure learning-credit transaction ledger.
+
+Credits must never be created or deducted through direct client-side balance changes.
+
+Every transaction must be validated and recorded on the server.
+
+==================================================
+15. EXPERT SESSIONS
+==================================================
+
+Follow page 3 of the supplied UI PDF.
+
+Create an expert marketplace for:
+- Examination preparation.
+- University application guidance.
+- Coding.
+- Career advice.
+- Projects.
+- Study strategy.
+- Specialist academic subjects.
+
+Include expert profiles, verified status, prices, availability, bookings, reviews and follow-up resources.
+
+==================================================
+16. PROGRESS DASHBOARD
+==================================================
+
+Follow page 11 of the supplied UI PDF.
+
+Display:
+- Overall mastery.
+- Topics completed.
+- Topics requiring attention.
+- Quiz average.
+- SkillSwap credits.
+- Weekly study activity.
+- Subject progress.
+- Study streak.
+- Learning goals.
+- Recommended next topic.
+
+Create clean and attractive charts, progress bars and visual indicators.
+
+The dashboard must reflect actual student data.
+
+Never display random progress statistics as real academic achievements.
+
+==================================================
+17. CREATIVE ADDITION A — SMART ACADEMIC CALENDAR
+==================================================
+
+Add a dedicated academic calendar that brings together:
+
+- University lectures.
+- Practical sessions.
+- Assignment deadlines.
+- Examination dates.
+- Personal study sessions.
+- Tutor bookings.
+- Group study sessions.
+- Assessment reminders.
+
+Support:
+- Daily view.
+- Weekly view.
+- Monthly view.
+
+Allow students to manually add, edit and remove events.
+
+The AI Study Assistant should use this information when generating study schedules.
+
+Never schedule personal study sessions over existing lectures or confirmed appointments.
+
+Display the Africa/Lagos timezone.
+
+==================================================
+18. CREATIVE ADDITION B — DAILY STUDY BRIEF
+==================================================
+
+Create a daily personalised academic briefing.
+
+Example:
+
+"Good morning, Amara."
+
+"Here is what matters today."
+
+Display:
+- Today's lectures.
+- Important deadlines.
+- Planned study sessions.
+- Recommended topics.
+- Upcoming tutor sessions.
+- Unfinished goals.
+
+Include a "Start My Day" action that takes the student to the most relevant learning activity.
+
+This should be informative, short and encouraging.
+
+==================================================
+19. CREATIVE ADDITION C — FOCUS MODE
+==================================================
+
+Build a distraction-free study timer.
+
+Features:
+- 25-minute focus session.
+- 5-minute break.
+- 50-minute extended study session.
+- Custom study duration.
+- Task selection.
+- Session completion.
+- Study-time tracking.
+
+Record completed focus sessions in the student's progress history.
+
+Allow students to disable alerts and choose their preferred session duration.
+
+==================================================
+20. CREATIVE ADDITION D — WEEKLY LEARNING REVIEW
+==================================================
+
+At the end of each week, generate a personalised academic review.
+
+Show:
+- What the student studied.
+- Topics completed.
+- Quiz performance.
+- Study time.
+- Areas of improvement.
+- Unfinished goals.
+- Recommended topics for next week.
+
+Use positive and encouraging language.
+
+Do not shame students for missed goals or low scores.
+
+Provide an option to create the next week's study plan with the AI assistant.
+
+==================================================
+21. CREATIVE ADDITION E — LOW-DATA EXPERIENCE
+==================================================
+
+Make My Study Space usable for students with limited internet data.
+
+Implement:
+- Lightweight pages.
+- Compressed images.
+- Lazy loading.
+- No automatic video playback.
+- Audio support where practical.
+- Downloadable study resources.
+- Saved explanations.
+- Clear file-size indicators.
+- Low-data mode in settings.
+
+Where technically available, support access to previously saved learning materials while offline.
+
+Clearly distinguish saved offline content from live features that require an internet connection.
+
+==================================================
+22. CREATIVE ADDITION F — LEARNING CONFIDENCE CHECK-IN
+==================================================
+
+After quizzes, learning activities or tutoring sessions, allow students to rate their confidence.
+
+Example:
+
+"How confident do you feel about Linear Equations?"
+
+- Still confused.
+- Need more practice.
+- Getting better.
+- Confident.
+- Mastered.
+
+Use this feedback alongside assessment results to improve AI recommendations.
+
+Never interpret self-reported confidence alone as proof of mastery.
+
+==================================================
+23. MESSAGING AND NOTIFICATIONS
+==================================================
+
+Build a connected messaging experience for authorised students, peer tutors and experts.
+
+Support:
+- Text messages.
+- Image attachments.
+- Voice notes.
+- Booking-related conversations.
+- Help request responses.
+- Session information.
+
+Implement:
+- Conversation history.
+- Report user.
+- Block user.
+- Safe communication rules.
+- Appropriate access controls.
+
+Create an in-app notification centre for:
+- Quick Help replies.
+- Tutor booking confirmations.
+- Tutor session reminders.
+- Study group activities.
+- Learning milestones.
+- Study reminders.
+- SkillSwap credits.
+- Assessment deadlines.
+
+Allow users to manage notification preferences.
+
+==================================================
+24. PAYMENTS AND PRICING
+==================================================
+
+Support the following configurable planning prices:
+
+Free account: ₦0.
+
+Quick Help:
+From ₦500 / 15 minutes.
+
+Peer tutoring:
+₦1,500 / 30 minutes.
+
+Group study:
+₦800 per learner.
+
+My Study Space Plus:
+₦2,500 / month.
+
+School access:
+₦500 per active learner / month.
+
+These are preliminary planning prices and must remain configurable.
+
+Support payment architecture for Nigerian payment services.
+
+Prepare for debit card and bank transfer transactions.
+
+IMPORTANT:
+
+Initially use sandbox or clearly labelled simulated payments if credentials are not available.
+
+Do not claim that an actual payment has been completed when only a simulated transaction exists.
+
+Never store raw debit card details.
+
+Use server-side payment verification and secure transaction records.
+
+Provide:
+- Payment history.
+- Receipts.
+- Refund request workflow.
+- Transaction status.
+- Learning-credit discounts.
+
+==================================================
+25. ADMINISTRATION AND MODERATION
+==================================================
+
+Build a separate role-protected administrative interface.
+
+Administrators should be able to:
+
+- View platform users.
+- Review tutor applications.
+- Verify identities and qualifications.
+- Manage tutor profiles.
+- Moderate study groups.
+- Review reports.
+- Block accounts where authorised.
+- Manage payments.
+- Review disputes.
+- Configure prices.
+- Manage academic subjects.
+- Manage institutions.
+- View platform activity.
+
+Do not expose administrative functionality to ordinary students.
+
+Maintain audit records for important administrative actions.
+
+==================================================
+26. DATABASE AND DATA STRUCTURE
+==================================================
+
+Create a persistent Firestore database.
+
+Use properly organised collections for:
+
+users
+studentProfiles
+tutorProfiles
+expertProfiles
+institutions
+subjects
+learningGoals
+academicTimetables
+calendarEvents
+studyPlans
+learningPaths
+topicProgress
+quizAttempts
+focusSessions
+quickHelpRequests
+quickHelpResponses
+tutorAvailability
+bookings
+messages
+conversations
+studyGroups
+groupMemberships
+groupPosts
+groupResources
+skillSwapOffers
+creditTransactions
+payments
+notifications
+weeklyReviews
+safetyReports
+adminAuditLogs
+
+Use authenticated ownership, timestamps and appropriate relationships.
+
+Keep student records private.
+
+Apply Firestore Security Rules that restrict access to authorised users.
+
+Do not allow students to read or modify private records belonging to other students.
+
+Use server-side operations for payments, credits, bookings and sensitive administrative actions.
+
+==================================================
+27. SAMPLE DATA AND DEMONSTRATION ENVIRONMENT
+==================================================
+
+Create a realistic initial demonstration environment.
+
+Include sample accounts clearly labelled as demonstration accounts.
+
+Example student:
+
+Amara Okafor
+University of Lagos
+200 Level
+B.Sc. Computer Science
+
+Subjects:
+Mathematics, Chemistry and Physics.
+
+Sample peer tutor:
+Tunde Adeyemi
+Mathematics
+UNILAG
+Verified status must only be shown for an administrator-approved demonstration account.
+
+Sample groups:
+UNILAG Mathematics Community.
+First-Year Computer Science.
+JAMB Science Preparation.
+
+Use realistic Nigerian academic examples.
+
+Do not present invented tutors, ratings, completed sessions or testimonials as real customers.
+
+Label all demonstration information appropriately.
+
+Make it easy for administrators to replace sample data with verified live records.
+
+==================================================
+28. USER EXPERIENCE AND DESIGN QUALITY
+==================================================
+
+Follow the supplied UI PDF as the visual foundation.
+
+Important page references:
+
+Page 1 — Study Group discussion.
+Page 2 — SkillSwap.
+Page 3 — Expert Sessions.
+Page 4 — Profile and Settings.
+Page 5 — Booking.
+Page 6 — Tutor Profile.
+Page 7 — AI Study Assistant.
+Page 8 — Home Dashboard.
+Page 9 — Quick Help.
+Page 10 — Find a Tutor.
+Page 11 — Progress Dashboard.
+Page 12 — Community.
+Page 13 — My Learning Path.
+Page 14 — Welcome.
+Page 15 — Account Type Selection.
+Page 16 — Brand Introduction.
+
+Preserve the overall aesthetic and established page structures.
+
+Improve:
+- Typography readability.
+- Layout consistency.
+- Mobile responsiveness.
+- Form usability.
+- Empty states.
+- Loading states.
+- Confirmation messages.
+- Accessibility.
+- Button hierarchy.
+
+Do not unnecessarily reinvent screens that are already well designed.
+
+Make the bottom navigation consistent across all student pages.
+
+Build reusable UI components.
+
+All interactive buttons must perform their stated action.
+
+No decorative buttons that do nothing.
+
+==================================================
+29. APPLICATION WORKFLOWS AND FUNCTIONALITY
+==================================================
+
+Connect all screens into actual journeys.
+
+STUDENT ONBOARDING:
+Welcome → Register → Select Role → Academic Details → Select Subjects → Goals → Dashboard.
+
+AI STUDY ASSISTANT:
+Dashboard → Assistant → Review Academic Context → Ask Question → Receive Recommendation → Review Study Plan → Approve → Save to Calendar.
+
+QUICK HELP:
+Dashboard → Quick Help → Select Subject → Enter Question → Attach Image or Voice Note → Choose Support Type → Review Price → Submit → Receive Response → Save → Rate.
+
+TUTOR BOOKING:
+Find Tutor → Filter → Profile → Select Slot → Describe Topic → Payment → Confirmation → Session → Review.
+
+COMMUNITY:
+Community → Find Group → View Rules → Join → Discussion → Share Resource → Participate.
+
+SKILLSWAP:
+Community → SkillSwap → Offer Skills → Receive Request → Complete Exchange → Earn Credits → View Ledger.
+
+LEARNING PATH:
+Learn → Select Subject → Select Topic → Resource → Practice Quiz → Record Result → Update Progress → AI Recommendation.
+
+PROGRESS:
+Progress → Review Performance → See Weak Topics → Study Next → Open Learning Path.
+
+Make sure all navigation actions preserve the correct destination and user context.
+
+==================================================
+30. QUALITY ASSURANCE AND ACCEPTANCE CRITERIA
+==================================================
+
+Before declaring the application complete, test the following:
+
+1. A new student can register and sign in.
+2. Academic onboarding saves to the database.
+3. Student profiles persist after refreshing.
+4. Dashboard information comes from stored records.
+5. AI assistant can use the authenticated student's academic information.
+6. AI study schedules do not overlap with lectures.
+7. Students can review and approve schedules.
+8. Quick Help requests can be submitted and tracked.
+9. Tutor booking prevents overlapping bookings.
+10. Learning-credit transactions are securely recorded.
+11. Study groups can be joined and used.
+12. Progress updates after actual learning activity.
+13. Users cannot access unauthorised records.
+14. Administrative pages are protected.
+15. Mobile and desktop layouts work correctly.
+16. All primary navigation links function.
+17. Sample data is clearly identified.
+18. Payment status accurately distinguishes test and real transactions.
+19. Notifications and reminders are correctly associated with their intended user.
+20. No screen displays invented student achievements as real information.
+
+Fix errors discovered during testing.
+
+Do not claim an integration is functional until it has been tested.
+
+==================================================
+31. BUILD STRATEGY
+==================================================
+
+Build this application incrementally within one consistent project.
+
+PHASE 1 — FOUNDATION:
+- Project architecture.
+- Brand design system.
+- Authentication.
+- User roles.
+- Onboarding.
+- Firebase.
+- Home Dashboard.
+- Main navigation.
+
+PHASE 2 — AI AND ACADEMIC INTELLIGENCE:
+- Gemini integration.
+- AI Study Assistant.
+- Academic Calendar.
+- Smart study scheduling.
+- My Learning Path.
+- Progress Dashboard.
+- Focus Mode.
+- Weekly Learning Review.
+
+PHASE 3 — ACADEMIC SUPPORT:
+- Quick Help.
+- Find a Tutor.
+- Tutor Profile.
+- Booking.
+- Messaging.
+- Payment preparation.
+- Expert Sessions.
+
+PHASE 4 — COMMUNITY:
+- Study Groups.
+- Group Discussions.
+- SkillSwap.
+- Learning Credits.
+- Moderation tools.
+
+PHASE 5 — FINALISATION:
+- Notifications.
+- Low-data mode.
+- Offline learning support.
+- Administration.
+- Security checks.
+- Responsive testing.
+- Deployment preparation.
+
+IMPORTANT DEVELOPMENT INSTRUCTIONS:
+
+Do not stop after generating a visual prototype.
+
+Build real application routes, persistent data models, working forms and functional interactions.
+
+Do not replace the approved design with a generic template.
+
+Do not remove previously working functionality when adding new features.
+
+Maintain a clean and consistent project structure.
+
+If a third-party service requires credentials, prepare its integration securely and tell me exactly what is required.
+
+Do not fabricate successful integrations.
+
+Begin by inspecting all supplied references, preparing the application architecture and immediately implementing the first functional version.
+
+Do not return only a written development plan.
+
+Create the actual application and show the running preview.
+
+The final goal is a polished, intelligent, functional educational technology platform that can be developed into a commercial product for Nigerian students.
+
+FINAL BRAND MESSAGE

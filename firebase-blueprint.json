@@ -1,0 +1,441 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Core user account and private profile data (PII isolated to owner/admin).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["student", "peer_tutor", "expert", "parent"] },
+        "onboardingCompleted": { "type": "boolean" },
+        "lowDataMode": { "type": "boolean" },
+        "notificationsEnabled": { "type": "boolean" },
+        "timezone": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "onboardingCompleted", "lowDataMode", "notificationsEnabled", "timezone", "createdAt", "updatedAt"]
+    },
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Private student academic context, goals, and study preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "institution": { "type": "string", "maxLength": 120 },
+        "department": { "type": "string", "maxLength": 120 },
+        "course": { "type": "string", "maxLength": 120 },
+        "level": { "type": "string", "maxLength": 40 },
+        "semester": { "type": "string", "maxLength": 40 },
+        "subjects": { "type": "array" },
+        "goals": { "type": "array" },
+        "challenges": { "type": "array" },
+        "studyDays": { "type": "array" },
+        "studyWindow": { "type": "string", "maxLength": 80 },
+        "weeklyGoalHours": { "type": "number" },
+        "creditsBalance": { "type": "integer" },
+        "streakDays": { "type": "integer" },
+        "upcomingAssessment": { "type": "string", "maxLength": 160 },
+        "upcomingAssessmentDate": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "institution", "level", "subjects", "goals", "creditsBalance", "streakDays", "createdAt", "updatedAt"]
+    },
+    "TutorProfile": {
+      "title": "TutorProfile",
+      "description": "Peer tutor or expert marketplace profile. Verification requires admin approval.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "tutorType": { "type": "string", "enum": ["peer_tutor", "expert"] },
+        "title": { "type": "string", "maxLength": 140 },
+        "institution": { "type": "string", "maxLength": 120 },
+        "bio": { "type": "string", "maxLength": 600 },
+        "category": { "type": "string", "maxLength": 60 },
+        "subjects": { "type": "array" },
+        "tags": { "type": "array" },
+        "pricePer30Min": { "type": "integer" },
+        "pricePer60Min": { "type": "integer" },
+        "availabilityLabel": { "type": "string", "maxLength": 80 },
+        "availableSlots": { "type": "array" },
+        "isVerified": { "type": "boolean" },
+        "verificationStatus": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "isDemo": { "type": "boolean" },
+        "rating": { "type": "number" },
+        "sessionsCount": { "type": "integer" },
+        "voiceIntroDuration": { "type": "string", "maxLength": 20 },
+        "voiceIntroSizeKb": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "tutorType", "title", "institution", "bio", "subjects", "pricePer30Min", "pricePer60Min", "availableSlots", "isVerified", "verificationStatus", "isDemo", "rating", "sessionsCount", "createdAt", "updatedAt"]
+    },
+    "CalendarEvent": {
+      "title": "CalendarEvent",
+      "description": "Student lectures, deadlines, exams, tutoring bookings, and approved study blocks.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "type": { "type": "string", "enum": ["lecture", "practical", "deadline", "exam", "study", "tutoring", "group", "reminder"] },
+        "subject": { "type": "string", "maxLength": 80 },
+        "date": { "type": "string", "maxLength": 20 },
+        "startTime": { "type": "string", "maxLength": 10 },
+        "endTime": { "type": "string", "maxLength": 10 },
+        "location": { "type": "string", "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 400 },
+        "source": { "type": "string", "enum": ["manual", "ai_approved", "booking"] },
+        "status": { "type": "string", "enum": ["scheduled", "completed", "missed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "type", "date", "startTime", "endTime", "source", "status", "createdAt", "updatedAt"]
+    },
+    "TopicProgress": {
+      "title": "TopicProgress",
+      "description": "Progress, confidence check-in, and offline bookmark for a learning topic.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "topicId": { "type": "string", "maxLength": 100 },
+        "subject": { "type": "string", "maxLength": 60 },
+        "moduleName": { "type": "string", "maxLength": 80 },
+        "topicTitle": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["not_started", "in_progress", "completed"] },
+        "confidence": { "type": "string", "enum": ["unset", "still_confused", "need_practice", "getting_better", "confident", "mastered"] },
+        "estimatedMinutes": { "type": "integer" },
+        "bestQuizScore": { "type": "integer" },
+        "savedOffline": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "topicId", "subject", "topicTitle", "status", "confidence", "savedOffline", "createdAt", "updatedAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Immutable quiz attempt record.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "topicId": { "type": "string", "maxLength": 100 },
+        "subject": { "type": "string", "maxLength": 60 },
+        "score": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "percentage": { "type": "integer" },
+        "confidenceAfter": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "topicId", "subject", "score", "totalQuestions", "percentage", "createdAt"]
+    },
+    "FocusSession": {
+      "title": "FocusSession",
+      "description": "Immutable completed Focus Mode study session.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "taskTitle": { "type": "string", "maxLength": 120 },
+        "subject": { "type": "string", "maxLength": 60 },
+        "durationMinutes": { "type": "integer" },
+        "mode": { "type": "string", "enum": ["focus_25", "break_5", "extended_50", "custom"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "taskTitle", "subject", "durationMinutes", "mode", "createdAt"]
+    },
+    "QuickHelpRequest": {
+      "title": "QuickHelpRequest",
+      "description": "Student Quick Help question with clear AI vs human source attribution.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "subject": { "type": "string", "maxLength": 60 },
+        "topic": { "type": "string", "maxLength": 100 },
+        "question": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "supportType": { "type": "string", "enum": ["step_by_step", "short_explanation", "hint_only", "practice_question"] },
+        "status": { "type": "string", "enum": ["submitted", "waiting", "in_progress", "answered", "closed"] },
+        "priceNgn": { "type": "integer" },
+        "usedFreeMonthly": { "type": "boolean" },
+        "responseText": { "type": "string", "maxLength": 4000 },
+        "responseSource": { "type": "string", "enum": ["none", "ai_guidance", "human_tutor"] },
+        "responderName": { "type": "string", "maxLength": 100 },
+        "saved": { "type": "boolean" },
+        "rating": { "type": "integer" },
+        "attachmentLabel": { "type": "string", "maxLength": 120 },
+        "voiceNoteDurationSec": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subject", "topic", "question", "supportType", "status", "priceNgn", "usedFreeMonthly", "responseSource", "saved", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Tutor or expert session booking backed by an atomic slot lock.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 100 },
+        "tutorId": { "type": "string", "maxLength": 128 },
+        "tutorOwnerId": { "type": "string", "maxLength": 128 },
+        "tutorName": { "type": "string", "maxLength": 100 },
+        "tutorType": { "type": "string", "enum": ["peer_tutor", "expert"] },
+        "subject": { "type": "string", "maxLength": 80 },
+        "topicNotes": { "type": "string", "maxLength": 500 },
+        "date": { "type": "string", "maxLength": 20 },
+        "time": { "type": "string", "maxLength": 20 },
+        "durationMinutes": { "type": "integer" },
+        "slotKey": { "type": "string", "maxLength": 180, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sessionFeeNgn": { "type": "integer" },
+        "creditsUsed": { "type": "integer" },
+        "creditDiscountNgn": { "type": "integer" },
+        "totalNgn": { "type": "integer" },
+        "paymentMethod": { "type": "string", "enum": ["debit_card_sandbox", "bank_transfer_sandbox"] },
+        "paymentStatus": { "type": "string", "enum": ["sandbox_paid", "refund_requested", "refunded"] },
+        "status": { "type": "string", "enum": ["confirmed", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentName", "tutorId", "tutorOwnerId", "tutorName", "tutorType", "subject", "date", "time", "durationMinutes", "slotKey", "sessionFeeNgn", "creditsUsed", "creditDiscountNgn", "totalNgn", "paymentMethod", "paymentStatus", "status", "createdAt", "updatedAt"]
+    },
+    "TutorSlotLock": {
+      "title": "TutorSlotLock",
+      "description": "Atomic lock preventing double booking of the same tutor date/time slot.",
+      "type": "object",
+      "properties": {
+        "slotKey": { "type": "string", "maxLength": 180 },
+        "tutorId": { "type": "string", "maxLength": 128 },
+        "bookingId": { "type": "string", "maxLength": 128 },
+        "studentId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slotKey", "tutorId", "bookingId", "studentId", "createdAt"]
+    },
+    "StudyGroup": {
+      "title": "StudyGroup",
+      "description": "Moderated academic study circle.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "subject": { "type": "string", "maxLength": 60 },
+        "institution": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 400 },
+        "rules": { "type": "string", "maxLength": 400 },
+        "activityStatus": { "type": "string", "maxLength": 40 },
+        "memberCount": { "type": "integer" },
+        "moderationStatus": { "type": "string", "maxLength": 60 },
+        "upcomingEventTitle": { "type": "string", "maxLength": 120 },
+        "upcomingEventTime": { "type": "string", "maxLength": 60 },
+        "upcomingRsvpCount": { "type": "integer" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "subject", "description", "rules", "memberCount", "moderationStatus", "isDemo", "createdAt"]
+    },
+    "GroupPost": {
+      "title": "GroupPost",
+      "description": "Discussion message, resource note, or voice note inside a study group.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "authorRole": { "type": "string", "maxLength": 50 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "type": { "type": "string", "enum": ["discussion", "resource", "voice_note", "quiz_prompt"] },
+        "resourceLabel": { "type": "string", "maxLength": 120 },
+        "voiceDurationSec": { "type": "integer" },
+        "fileSizeKb": { "type": "integer" },
+        "helpfulCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorRole", "body", "type", "helpfulCount", "createdAt"]
+    },
+    "SkillSwapOffer": {
+      "title": "SkillSwapOffer",
+      "description": "Peer skill-exchange listing for SkillSwap credits.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "ownerName": { "type": "string", "maxLength": 100 },
+        "level": { "type": "string", "maxLength": 40 },
+        "institution": { "type": "string", "maxLength": 100 },
+        "offers": { "type": "string", "maxLength": 200 },
+        "subjects": { "type": "array" },
+        "creditsCost": { "type": "integer" },
+        "availability": { "type": "string", "maxLength": 80 },
+        "rating": { "type": "number" },
+        "isVerified": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "ownerName", "level", "offers", "creditsCost", "isVerified", "isDemo", "createdAt"]
+    },
+    "CreditTransaction": {
+      "title": "CreditTransaction",
+      "description": "Append-only learning credit ledger entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["earned", "spent", "bonus"] },
+        "amount": { "type": "integer" },
+        "description": { "type": "string", "maxLength": 200 },
+        "refType": { "type": "string", "maxLength": 40 },
+        "refId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "type", "amount", "description", "refType", "createdAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Sandbox payment and receipt record (never stores card details).",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "purpose": { "type": "string", "enum": ["quick_help", "tutor_booking", "expert_session", "group_study", "plus_subscription"] },
+        "description": { "type": "string", "maxLength": 200 },
+        "subtotalNgn": { "type": "integer" },
+        "creditDiscountNgn": { "type": "integer" },
+        "totalNgn": { "type": "integer" },
+        "method": { "type": "string", "enum": ["debit_card_sandbox", "bank_transfer_sandbox", "free_starter"] },
+        "status": { "type": "string", "enum": ["sandbox_paid", "refund_requested", "refunded"] },
+        "reference": { "type": "string", "maxLength": 80 },
+        "isSimulated": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "purpose", "description", "subtotalNgn", "creditDiscountNgn", "totalNgn", "method", "status", "reference", "isSimulated", "createdAt", "updatedAt"]
+    },
+    "StudyPlan": {
+      "title": "StudyPlan",
+      "description": "AI-generated study plan pending student review/approval.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 120 },
+        "assessmentName": { "type": "string", "maxLength": 120 },
+        "readinessPct": { "type": "integer" },
+        "items": { "type": "array" },
+        "status": { "type": "string", "enum": ["draft", "approved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "items", "status", "createdAt", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User-scoped in-app notification.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 120 },
+        "body": { "type": "string", "maxLength": 300 },
+        "category": { "type": "string", "enum": ["quick_help", "booking", "group", "credits", "milestone", "reminder", "assessment"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "body", "category", "read", "createdAt"]
+    },
+    "SafetyReport": {
+      "title": "SafetyReport",
+      "description": "Moderation and safety report visible only to admins after submission.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "maxLength": 128 },
+        "targetType": { "type": "string", "enum": ["user", "tutor", "group", "post", "message"] },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "reason": { "type": "string", "maxLength": 120 },
+        "details": { "type": "string", "maxLength": 600 },
+        "status": { "type": "string", "enum": ["open", "reviewing", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetType", "targetId", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "PlatformConfig": {
+      "title": "PlatformConfig",
+      "description": "Admin-configurable platform pricing and settings.",
+      "type": "object",
+      "properties": {
+        "quickHelpBaseNgn": { "type": "integer" },
+        "peerTutor30MinNgn": { "type": "integer" },
+        "peerTutor60MinNgn": { "type": "integer" },
+        "groupStudyNgn": { "type": "integer" },
+        "plusMonthlyNgn": { "type": "integer" },
+        "schoolMonthlyNgn": { "type": "integer" },
+        "creditsPer100Ngn": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["quickHelpBaseNgn", "peerTutor30MinNgn", "peerTutor60MinNgn", "groupStudyNgn", "plusMonthlyNgn", "schoolMonthlyNgn", "updatedAt"]
+    },
+    "AdminAuditLog": {
+      "title": "AdminAuditLog",
+      "description": "Immutable administrative audit trail.",
+      "type": "object",
+      "properties": {
+        "adminId": { "type": "string", "maxLength": 128 },
+        "action": { "type": "string", "maxLength": 100 },
+        "targetType": { "type": "string", "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["adminId", "action", "targetType", "targetId", "details", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Direct messaging thread between two users.",
+      "type": "object",
+      "properties": {
+        "participantIds": { "type": "array" },
+        "participantSummary": { "type": "string", "maxLength": 160 },
+        "subject": { "type": "string", "maxLength": 100 },
+        "lastMessage": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participantIds", "subject", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Single message inside a direct conversation.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "maxLength": 128 },
+        "senderName": { "type": "string", "maxLength": 100 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "type": { "type": "string", "enum": ["text", "voice_note", "resource"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "body", "type", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "User" }, "description": "Private user account records" },
+    "/studentProfiles/{userId}": { "schema": { "$ref": "StudentProfile" }, "description": "Private student academic profiles" },
+    "/tutorProfiles/{tutorId}": { "schema": { "$ref": "TutorProfile" }, "description": "Tutor and expert directory" },
+    "/calendarEvents/{eventId}": { "schema": { "$ref": "CalendarEvent" }, "description": "Personal academic calendar events" },
+    "/topicProgress/{docId}": { "schema": { "$ref": "TopicProgress" }, "description": "Per-topic progress and confidence" },
+    "/quizAttempts/{attemptId}": { "schema": { "$ref": "QuizAttempt" }, "description": "Quiz attempt history" },
+    "/focusSessions/{sessionId}": { "schema": { "$ref": "FocusSession" }, "description": "Focus Mode study timer logs" },
+    "/quickHelpRequests/{requestId}": { "schema": { "$ref": "QuickHelpRequest" }, "description": "Quick Help requests and responses" },
+    "/bookings/{bookingId}": { "schema": { "$ref": "Booking" }, "description": "Tutor and expert bookings" },
+    "/tutorSlotLocks/{slotKey}": { "schema": { "$ref": "TutorSlotLock" }, "description": "Atomic booking slot locks" },
+    "/studyGroups/{groupId}": { "schema": { "$ref": "StudyGroup" }, "description": "Study circles" },
+    "/studyGroups/{groupId}/members/{userId}": { "schema": "GroupMember", "description": "Study group memberships" },
+    "/studyGroups/{groupId}/posts/{postId}": { "schema": { "$ref": "GroupPost" }, "description": "Study group discussions" },
+    "/studyGroups/{groupId}/rsvps/{userId}": { "schema": "GroupRsvp", "description": "Group study event RSVPs" },
+    "/skillSwapOffers/{offerId}": { "schema": { "$ref": "SkillSwapOffer" }, "description": "SkillSwap peer offers" },
+    "/creditTransactions/{txId}": { "schema": { "$ref": "CreditTransaction" }, "description": "Immutable learning credits ledger" },
+    "/payments/{paymentId}": { "schema": { "$ref": "Payment" }, "description": "Sandbox payment history and receipts" },
+    "/studyPlans/{planId}": { "schema": { "$ref": "StudyPlan" }, "description": "AI-generated study plans" },
+    "/notifications/{notifId}": { "schema": { "$ref": "Notification" }, "description": "In-app notifications" },
+    "/safetyReports/{reportId}": { "schema": { "$ref": "SafetyReport" }, "description": "Safety and moderation reports" },
+    "/platformConfig/{configId}": { "schema": { "$ref": "PlatformConfig" }, "description": "Platform pricing config" },
+    "/adminAuditLogs/{logId}": { "schema": { "$ref": "AdminAuditLog" }, "description": "Admin audit trail" },
+    "/conversations/{convId}": { "schema": { "$ref": "Conversation" }, "description": "Direct messaging threads" },
+    "/conversations/{convId}/messages/{msgId}": { "schema": { "$ref": "Message" }, "description": "Direct messages" }
+  }
+}

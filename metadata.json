@@ -1,0 +1,6 @@
+{
+  "name": "My Study Space",
+  "description": "Personalised learning support, AI Study Assistant, peer tutors, study groups, and SkillSwap for Nigerian students.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
